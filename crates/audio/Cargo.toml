@@ -1,0 +1,17 @@
+[package]
+name = "audio"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+
+cpal = { version = "0.18", default-features = false, features = [
+    "pipewire",
+] }
+
+dsp = { path = "../dsp" }
+
+crossbeam-channel = "0.5"
+
+synth-core = { path = "../synth-core" }

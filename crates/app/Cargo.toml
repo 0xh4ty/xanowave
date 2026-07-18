@@ -1,0 +1,13 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+slint = "1.17"
+
+ui = { path = "../ui" }
+audio = { path = "../audio" }
+synth-core = { path = "../synth-core" }
+common = { path = "../common" }
+crossbeam-channel = "0.5"

@@ -1,0 +1,11 @@
+[workspace]
+members = [
+    "crates/app",
+    "crates/audio",
+    "crates/dsp",
+    "crates/ui",
+    "crates/common",
+    "crates/project", "crates/synth-core",
+]
+
+resolver = "3"

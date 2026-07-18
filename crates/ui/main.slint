@@ -1,0 +1,103 @@
+import { Button } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    width: 800px;
+    height: 600px;
+    title: "Synth";
+
+    callback keyboard_pressed(string);
+    callback keyboard_released(string);
+    callback waveform_changed(int);
+
+    callback octave_up();
+    callback octave_down();
+
+    in-out property <int> octave: 4;
+
+    forward-focus: key-handler;
+
+    key-handler := FocusScope {
+        key-pressed(event) => {
+            keyboard_pressed(event.text);
+            accept
+        }
+
+        key-released(event) => {
+            keyboard_released(event.text);
+            accept
+        }
+    }
+
+    VerticalLayout {
+        alignment: center;
+        spacing: 20px;
+
+        Text {
+            text: "Rust Synth";
+            font-size: 28px;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: "Use A W S E D F T G Y H U J K";
+            horizontal-alignment: center;
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 10px;
+
+            Button {
+                text: "-";
+                clicked => {
+                    octave_down();
+                }
+            }
+
+            Text {
+                text: "Octave: " + octave;
+                horizontal-alignment: center;
+            }
+
+            Button {
+                text: "+";
+                clicked => {
+                    octave_up();
+                }
+            }
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 10px;
+
+            Button {
+                text: "Sine";
+                clicked => {
+                    waveform_changed(0);
+                }
+            }
+
+            Button {
+                text: "Square";
+                clicked => {
+                    waveform_changed(1);
+                }
+            }
+
+            Button {
+                text: "Saw";
+                clicked => {
+                    waveform_changed(2);
+                }
+            }
+
+            Button {
+                text: "Triangle";
+                clicked => {
+                    waveform_changed(3);
+                }
+            }
+        }
+    }
+}
